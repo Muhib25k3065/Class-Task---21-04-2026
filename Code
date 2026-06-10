@@ -1,0 +1,76 @@
+import java.util.*;
+
+class myGenericClass<T> {
+    T myVar;
+
+    public myGenericClass(T myVar) {
+        this.myVar = myVar;
+    }
+
+    public void setMyVar(T myVar) {
+        this.myVar = myVar;
+    }
+
+    public T getMyVar() {
+        return myVar;
+    }
+
+    public void display() {
+        System.out.println(myVar);
+    }
+}
+
+class Pair<K, V> {
+    K key;
+    V value;
+
+    public Pair(K key, V value) {
+        this.key = key;
+        this.value = value;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        myGenericClass<Integer> ob1 = new myGenericClass<>(10);
+        myGenericClass<String> ob2 = new myGenericClass<>("This");
+
+        ob1.display();
+        ob2.display();
+
+        Pair<String, Integer>[] counts = new Pair[10];
+
+        String p = "This is a paragraph I guess this is a paragraph";
+        String arr[] = p.split(" ");
+
+        int uniqueWords = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            boolean found = false;
+
+            // Search for existing word
+            for (int j = 0; j < uniqueWords; j++) {
+
+                if (counts[j].key.equalsIgnoreCase(arr[i])) {
+                    counts[j].value++;
+                    found = true;
+                    break;
+                }
+            }
+
+            // If word not found, add new Pair
+            if (!found) {
+                counts[uniqueWords] = new Pair<>(arr[i], 1);
+                uniqueWords++;
+            }
+        }
+
+        System.out.println("\nWord Counts:");
+
+        for (int i = 0; i < uniqueWords; i++) {
+            System.out.println(counts[i].key + " : " + counts[i].value);
+        }
+    }
+}
